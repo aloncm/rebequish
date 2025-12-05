@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketLab | </title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0A0E23;
+            --primary: #1A1F4B;
+            --secondary: #3A4B8A;
+            --accent: #00E5FF;
+            --accent-dark: #008CBA;
+            --text-light: #F0F8FF;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(58, 75, 138, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(0, 229, 255, 0.1) 0%, transparent 50%);
+        }
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .text-accent { color: var(--accent) !important; }
+        .bg-accent { background: var(--accent) !important; color: var(--primary-dark) !important; }
+        .navbar {
+            background: rgba(10, 14, 35, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+        }
+        .navbar-brand {
+            font-size: 2rem;
+            color: var(--accent) !important;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+        }
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(10,14,35,0.9) 0%, rgba(26,31,75,0.95) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1581092921461-39b2f2f8d6f6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            opacity: 0.15; z-index: -1;
+        }
+        .hero-content { backdrop-filter: blur(2px); }
+        .slogan {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+        .btn-neon {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            border-radius: 30px;
+            padding: 12px 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-neon:hover {
+            background: var(--accent);
+            color: var(--primary-dark);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+            transform: translateY(-3px);
+        }
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            border-radius: 2px;
+        }
+        .card-tech {
+            background: rgba(26, 31, 75, 0.7);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(5px);
+            height: 100%;
+        }
+        .card-tech:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 229, 255, 0.1);
+            border-color: var(--accent);
+        }
+        .card-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+        .feature-box {
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(10, 14, 35, 0.7);
+            border: 1px solid rgba(58, 75, 138, 0.3);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .feature-box:hover {
+            background: rgba(26, 31, 75, 0.7);
+            border-color: var(--accent);
+            box-shadow: 0 10px 20px rgba(0, 229, 255, 0.1);
+        }
+        .contact-form .form-control {
+            background: rgba(26, 31, 75, 0.7);
+            border: 1px solid rgba(58, 75, 138, 0.5);
+            color: var(--text-light);
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .contact-form .form-control:focus {
+            background: rgba(26, 31, 75, 0.9);
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+            color: var(--text-light);
+        }
+        .contact-form textarea.form-control { min-height: 150px; }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .grid-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(58, 75, 138, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(58, 75, 138, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        .particle {
+            position: absolute;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: -1;
+        }
+        footer {
+            background: rgba(10, 14, 35, 0.95);
+            border-top: 1px solid rgba(0, 229, 255, 0.2);
+            padding: 3rem 0;
+        }
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--accent);
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        .social-icon:hover {
+            background: var(--accent);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+        }
+        /* Responsive tweaks */
+        @media (max-width: 991px) {
+            .hero-section { min-height: 70vh; }
+            .navbar-brand { font-size: 1.3rem; }
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="loader" style="position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:9999;background:#0A0E23;display:flex;align-items:center;justify-content:center;">
+  <div style="border:6px solid #00FFF0;border-top:6px solid #181c3a;border-radius:50%;width:60px;height:60px;animation:spin 1s linear infinite;"></div>
+</div>
+<style>
+@keyframes spin { 100% { transform: rotate(360deg); } }
+</style>
+<script>
+window.addEventListener('load', function() {
+  document.getElementById('loader').style.display = 'none';
+});
+</script>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand animate__animated animate__fadeInLeft" href="#">
+               </i>MARKETLAB
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+               <ul class="navbar-nav ms-auto animate__animated animate__fadeInRight">
+    <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+    <li class="nav-item"><a class="nav-link" href="#nosotros">Quiénes Somos</a></li>
+    <li class="nav-item"><a class="nav-link" href="#soluciones">Soluciones</a></li>
+    <li class="nav-item">
+      <li class="nav-item"><a class="nav-link" href="#cumplimiento">Cumplimiento</a></li>
+    <li class="nav-item">
+    </li>
+    <li class="nav-item"><a class="nav-link" href="#foda">Análisis FODA</a></li>
+    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+</ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="grid-bg"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content animate__animated animate__fadeInUp">
+                    <h1 class="display-3 fw-bold mb-4">Donde las marcas evolucionan <span class="text-accent">y las ideas</span> se convierten en impacto.</h1>
+                    <p class="slogan mb-4 animate__animated animate__fadeIn"></p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#contacto" class="btn btn-neon animate__animated animate__pulse animate__infinite animate__slower">
+                            <i class="fas fa-paper-plane me-2"></i>Contactar
+                        </a>
+                        <a href="#soluciones" class="btn btn-neon animate__animated animate__pulse animate__infinite animate__slower animate__delay-1s">
+                            <i class="fas fa-bullseye me-2"></i>Ver Soluciones
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block animate__animated animate__fadeInRight">
+                    <img src="innobyte.jpg" alt="Tecnología Militar" class="img-fluid rounded-4 floating" style="box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiénes Somos -->
+    <section id="nosotros" class="py-5 my-5">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title animate__animated animate__fadeInDown">Quiénes Somos</h2>
+                    <p class="lead animate__animated animate__fadeInUp animate__delay-1s">
+                        MarketLab es una empresa dedicada a transformar la manera en que las marcas se conectan con sus clientes.
+Creamos estrategias digitales inteligentes que combinan creatividad, análisis profundo y un entendimiento exacto del comportamiento del consumidor.
+
+Nuestro enfoque integra tecnología, psicología del usuario y marketing digital, permitiendo que las empresas generen experiencias memorables, efectivas y centradas en el usuario.
+                    </p>
+                </div>
+            </div>
+       <div class="row g-4 mb-5">
+    <div class="col-12">
+        <div class="card-tech p-4 animate__animated animate__fadeInUp">
+            <h3 class="text-center mb-4"><i class="fas fa-microchip text-accent me-2"></i>Tecnología de Vanguardia</h3>
+            <p class="lead text-center mb-4">
+                Cada estrategia se diseña a partir de análisis reales de audiencias y tendencias digitales.
+            </p>
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <div class="feature-box h-100">
+                        <i class="fas fa-mobile-alt fa-2x text-accent mb-2"></i>
+                        <h5 class="fw-bold mt-2">Automatización Inteligente</h5>
+                        <p>Implementamos herramientas de automatización para optimizar campañas y garantizar resultados.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="feature-box h-100">
+                        <i class="fas fa-database fa-2x text-accent mb-2"></i>
+                        <h5 class="fw-bold mt-2">Investigación del Consumidor</h5>
+                        <p>Estudios profundos del comportamiento digital para comprender motivaciones, fricciones y patrones de compra.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="feature-box h-100">
+                        <i class="fas fa-user-check fa-2x text-accent mb-2"></i>
+                        <h5 class="fw-bold mt-2">Diseño Centrado en el Usuario</h5>
+                        <p>Creamos experiencias digitales visualmente atractivas, intuitivas y altamente efectivas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 animate__animated animate__fadeInLeft">
+                    <div class="card-tech p-4 h-100">
+                        <div class="card-icon"><i class="fas fa-crosshairs"></i></div>
+                        <h3>Misión</h3>
+                        <p>Desarrollar estrategias digitales innovadoras que permitan a las marcas conectar de forma auténtica, emocional y efectiva con sus consumidores mediante creatividad, tecnología y análisis avanzado.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 animate__animated animate__fadeInRight">
+                    <div class="card-tech p-4 h-100">
+                        <div class="card-icon"><i class="fas fa-eye"></i></div>
+                        <h3>Visión</h3>
+                        <p>Ser la agencia líder en México en marketing digital estratégico basado en datos, reconocida por transformar marcas, impulsar crecimiento y crear experiencias digitales significativas para millones de usuarios.</p>
+                    </div>
+                </div>
+            </div>
+          <div class="row mt-5">
+    <div class="col-12">
+        <div class="card-tech p-4 animate__animated animate__fadeInUp animate__delay-1s">
+            <h3 class="text-center mb-4">Nuestros Valores</h3>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="feature-box h-100">
+                        <h4><i class="fas fa-lightbulb text-accent me-2"></i>Innovación</h4>
+                        <p>Exploramos nuevas tecnologías y tendencias para impulsar estrategias creativas.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-box h-100">
+                        <h4><i class="fas fa-shield-alt text-accent me-2"></i>Confiabilidad</h4>
+                        <p>Procesos claros, resultados medibles y comunicación transparente.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-box h-100">
+                        <h4><i class="fas fa-bolt text-accent me-2"></i>Eficiencia</h4>
+                        <p>Optimizamos cada campaña para lograr el máximo impacto con el menor recurso.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="feature-box h-100">
+                        <h4><i class="fas fa-handshake text-accent me-2"></i>Compromiso</h4>
+                        <p>Dedicación total al crecimiento y posicionamiento de las marcas que confían en nosotros.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Soluciones -->
+   <section id="soluciones" class="py-5 bg-dark">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <h2 class="section-title animate__animated animate__fadeInDown">Características</h2>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card-tech p-4 h-100">
+                    
+                    <h3>Estrategias basadas en datos</h3>
+                    <ul class="mb-0">
+                        <br>
+                        <br>
+                        <li>Análisis de audiencia</li>
+                        <li>Mapeo de comportamiento</li>
+                        <li>Investigación de mercado</li>
+                        <li>Modelos predictivos de consumo</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card-tech p-4 h-100">
+
+                    <h3>Marketing de Contenidos</h3>
+                    <ul class="mb-0">
+                        <br>
+                        <br>
+                        <br>
+                        <br>
+                        <li>Narrativas creativas</li>
+                        <li>Copywriting profesional</li>
+                        <li>Videos y contenido visua</li>
+
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card-tech p-4 h-100">
+                   
+                    <h3>Publicidad Digital</h3>
+                    <ul class="mb-0">
+                        <br>
+                        <br>
+                        <br>
+                        <li>Meta Ads</li>
+                        <li>Google Ads</li>
+                        <li>TikTok Ads</li>
+                        <li>Segmentación avanzada</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card-tech p-4 h-100">
+                    
+                    <h3>Gestión de Redes Sociales</h3>
+                    <ul class="mb-0">
+                         <br>
+                        <br>
+                        <br>
+                        <li>Calendarios de contenido</li>
+                        <li>Diseño gráfico y branding</li>
+                        <li>Análisis de métricas</li>
+                        <li>Crecimiento orgánico</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card-tech p-4 h-100">
+                
+                    <h3>Diseño Web</h3>
+                    <ul class="mb-0">
+                         <br>
+                        <br>
+                        <br>
+                        <br>
+                        <li>Sitios optimizados</li>
+                        <li>Experiencias basadas en psicología del usuario</li>
+                        <li>Pruebas</li>
+                        <li>Arquitectura de información</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card-tech p-4 h-100">
+                    
+                    <h3>Analítica y Reportes</h3>
+                    <ul class="mb-0">
+                         <br>
+                        <br>
+                        <br>
+                        <li>Dashboards personalizados</li>
+                        <li>Métricas clave</li>
+                        <li>ROI y desempeño</li>
+                        <li>Oportunidades estratégicas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- Beneficios para tu Organización en recuadro aparte -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card-tech p-4 animate__animated animate__fadeInUp">
+            <h4 class="text-center mb-4"><i class="fas fa-star text-accent me-2"></i>Beneficios para tu Organización</h4>
+            <p class="lead text-center mb-4"></p>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="feature-box h-100">
+                        <h5><i class="fas fa-clock text-accent me-2"></i>Mayor Alcance</h5>
+                        <p>Conectamos tu marca con miles de clientes potenciales.</p>
+                    </div>
+                    
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box h-100">
+                        <h5><i class="fas fa-shield-alt text-accent me-2"></i>Resultados Medibles</h5>
+                        <p>Cada acción está respaldada por métricas claras.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box h-100">
+                        <h5><i class="fas fa-tasks text-accent me-2"></i>Mayor Retención y Conversión</h5>
+                        <p>Estrategias centradas en el comportamiento del consumidor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+  <section id="cumplimiento" class="py-5 my-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-10">
+                <div class="card-tech p-4 animate__animated animate__fadeInUp">
+                    <h2 class="section-title text-center mb-4">
+                        <i class="fas fa-balance-scale text-accent me-2"></i>Cumplimiento Normativo
+                    </h2>
+                    <p class="lead text-center mb-4">
+                        Nuestra aplicación cumple estrictamente con todas las normativas mexicanas de protección de datos personales y seguridad informática, garantizando la privacidad y seguridad de la información de nuestros usuarios.
+                    </p>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="feature-box h-100">
+                                <h5 class="mb-3 text-accent"><i class="fas fa-user-shield me-2"></i>Protección de Datos Personales</h5>
+                                <ul class="mb-0 text-start">
+                                    <li>Cumplimiento integral con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</li>
+                                    <li>Aviso de privacidad integrado en la aplicación</li>
+                                    <li>Consentimiento explícito del usuario antes del registro</li>
+                                    <li>Medidas de seguridad técnica y administrativa implementadas</li>
+                                    <li>Procedimientos claros para el ejercicio de derechos ARCO</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-box h-100">
+                                <h5 class="mb-3 text-accent"><i class="fas fa-cogs me-2"></i>Normativas Internas de MarketLab</h5>
+                                <ul class="mb-0 text-start">
+                                    <li>Políticas de manejo adecuado de datos</li>
+                                    <li>Procesos de consentimiento informado</li>
+                                    <li>Seguridad en infraestructura digital</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-box h-100">
+                                <h5 class="mb-3 text-accent"><i class="fas fa-gavel me-2"></i>Normativas Legales Aplicables</h5>
+                                <ul class="mb-0 text-start">
+                                    <li>Lineamientos del INAI</li>
+                                    <li>Disposiciones de PROFECO</li>
+                                    <li>Regulaciones de publicidad digital</li>
+                                    <li>Términos y políticas de redes sociales y motores de búsqueda</li>
+                                </ul>
+                            </div>
+                        </div>
+                                        
+</section>
+    <!-- FODA -->
+<section id="foda" class="py-5 my-5">
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card-tech p-4 animate__animated animate__fadeInUp">
+                <h2 class="section-title animate__animated animate__fadeInDown text-center mb-4">Análisis FODA</h2>
+                <p class="lead animate__animated animate__fadeInUp animate__delay-1s text-center mb-4">
+                    Evaluación estratégica.
+                </p>
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 text-center mt-4">
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border border-accent"
+                            style="background: transparent; color: #fff; border-width:2.5px !important; border-radius: 14px;">
+                            <div class="card-body d-flex flex-column h-100">
+                                <h5 class="card-title fw-bold" style="color: #00FFF0;">Fortalezas</h5>
+                                <ul class="text-start flex-grow-1">
+                                    <li>Estrategias basadas en datos reales</li>
+                                    <li>Alta creatividad en campañas</li>
+                                    <li>Equipos especializados en marketing digital</li>
+                                    <li>Análisis psicológico del consumidor</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border border-accent"
+                            style="background: transparent; color: #fff; border-width:2.5px !important; border-radius: 14px;">
+                            <div class="card-body d-flex flex-column h-100">
+                                <h5 class="card-title fw-bold" style="color: #00FFF0;">Oportunidades</h5>
+                                <ul class="text-start flex-grow-1">
+                                    <li>Alta demanda de marketing digital</li>
+                                    <li>Crecimiento del e-commerce</li>
+                                    <li>Marcas que buscan posicionarse digitalmente</li>
+                                    <li>Tendencias en automatización</li>
+                                  </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border border-accent"
+                            style="background: transparent; color: #fff; border-width:2.5px !important; border-radius: 14px;">
+                            <div class="card-body d-flex flex-column h-100">
+                                <h5 class="card-title fw-bold" style="color: #00FFF0;">Debilidades</h5>
+                                <ul class="text-start flex-grow-1">
+                                    <li>Competencia con grandes agencias</li>
+                                    <li>Necesidad continua de actualización tecnológica</li>
+                                    <li>Dependencia de plataformas externas (Google, Meta, TikTok)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border border-accent"
+                            style="background: transparent; color: #fff; border-width:2.5px !important; border-radius: 14px;">
+                            <div class="card-body d-flex flex-column h-100">
+                                <h5 class="card-title fw-bold" style="color: #00FFF0;">Amenazas</h5>
+                                <ul class="text-start flex-grow-1">
+                                    <li>Cambios repentinos en algoritmos</li>
+                                    <li>Saturación de contenido digital</li>
+                                    <li>Regulaciones publicitarias más estrictas</li>
+                                    <li>Competidores globales</li>
+                                
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Contacto -->
+    <section id="contacto" class="py-5 my-5">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title animate__animated animate__fadeInDown">Contacto</h2>
+                    <p class="lead animate__animated animate__fadeInUp animate__delay-1s">Contáctenos para más información sobre nuestras soluciones</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6 animate__animated animate__fadeInLeft">
+                    <div class="card-tech p-4 h-100">
+                        <h3 class="mb-4">Información de Contacto</h3>
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fas fa-map-marker-alt fa-2x text-accent me-3 mt-1"></i>
+                            <div>
+                                <h5>Ubicación</h5>
+                                <p>Av. del Rosal 89, Tepeaca, Álvaro Obregón, 01550 Ciudad de México, CDMX</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fas fa-phone-alt fa-2x text-accent me-3 mt-1"></i>
+                            <div>
+                                <h5>Teléfono</h5>
+                                <p>7123421355</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start mb-4">
+                            <i class="fas fa-envelope fa-2x text-accent me-3 mt-1"></i>
+                            <div>
+                                <h5>Email</h5>
+                                <p>marketlab@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start mb-4">
+                            
+                            <div>
+                           
+                               
+                                    </a>
+                                </p>
+                                 </div>
+                        </div>
+                            </div>
+                        </div>
+                
+                <div class="col-lg-6 animate__animated animate__fadeInRight">
+                    <div class="card-tech p-4 h-100">
+                        <h3 class="mb-4">Formulario de Contacto</h3>
+                        <form class="contact-form">
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre Completo</label>
+                                <input type="text" class="form-control" id="nombre" placeholder="Ingrese su nombre" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Correo Electrónico</label>
+                                <input type="email" class="form-control" id="email" placeholder="Ingrese su email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="telefono" class="form-label">Teléfono</label>
+                                <input type="tel" class="form-control" id="telefono" placeholder="Ingrese su teléfono">
+                            </div>
+                            <div class="mb-3">
+                                <label for="empresa" class="form-label">Empresa/Institución</label>
+                                <input type="text" class="form-control" id="empresa" placeholder="Nombre de su organización">
+                            </div>
+                            <div class="mb-3">
+                                <label for="mensaje" class="form-label">Mensaje</label>
+                                <textarea class="form-control" id="mensaje" rows="5" placeholder="Describa su consulta" required></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-neon">
+                                    <i class="fas fa-paper-plane me-2"></i>Enviar Mensaje
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container my-5">
+    <div class="card-tech p-4 text-center">
+        <h3 class="mb-3 text-accent"><i class="fas fa-map-marker-alt me-2"></i>Visítanos</h3>
+        <p class="lead mb-4">Nuestras lugar de trabajo está ubicada en el corazón de la Ciudad de México</p>
+        <a href="https://www.google.com/maps/place/Av.+del+Rosal+89,+Tepeaca,+Álvaro+Obregón,+01550+Ciudad+de+México,+CDMX" target="_blank" class="btn btn-neon">
+            <i class="fas fa-map-pin me-2"></i>Ver en Google Maps
+        </a>
+    </div>
+</div>
+
+    <!-- Footer -->
+   <footer class="py-5" style="background: #181c3a; color: #00FFF0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h3 class="text-accent mb-4">Marketlab</h3>
+                <p>Donde las marcas evolucionan y las ideas se convierten en impacto.</p>
+            </div>
+            <div class="col-lg-2 col-md-6 mb-4">
+                <h5 class="mb-4">Enlaces</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#inicio" class="text-light">Inicio</a></li>
+                    <li class="mb-2"><a href="#nosotros" class="text-light">Quiénes Somos</a></li>
+                    <li class="mb-2"><a href="#soluciones" class="text-light">Soluciones</a></li>
+                    <li class="mb-2"><a href="#cumplimiento" class="text-light">Cumplimiento</a></li>
+                    <li class="mb-2"><a href="#contacto" class="text-light">Contacto</a></li>
+                    <li class="mb-2"><a href="organigrama.html" class="text-light">Organigrama</a></li>
+                    <li class="mb-2"><a href="timeline.html" class="text-light">Linea del tiempo</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4"></div>
+            <div class="col-lg-3 mb-4">
+                <h5 class="mb-4">Suscríbete</h5>
+                <p>Recibe las últimas actualizaciones sobre nuestras soluciones.</p>
+                <div class="input-group mb-3">
+                    <input type="email" class="form-control" placeholder="Tu email" aria-label="Tu email">
+                    <button class="btn btn-accent text-white" type="button">Enviar</button>
+                </div>
+                <!-- Redes sociales e íconos de contacto -->
+                <div class="mt-3">
+                    <a href="mailto:controldeaccesoas@gmail.com" style="color:#00FFF0; margin:0 10px; font-size:1.3rem;"><i class="fas fa-envelope"></i></a>
+                    <a href="https://wa.me/7123421355" target="_blank" style="color:#00FFF0; margin:0 10px; font-size:1.3rem;"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://instagram.com/control_de_acceso" target="_blank" style="color:#00FFF0; margin:0 10px; font-size:1.3rem;"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="my-4 bg-secondary">
+        <div class="row">
+            <div class="col-md-6 text-center text-md-start">
+                <p class="small mb-0">&copy; 2025 Marketlab.</p>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <p class="small mb-0">Desarrollado con <i class="fas fa-heart text-danger"></i> para México</p>
+            </div>
+        </div>
+    </div>
+</footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Scripts personalizados -->
+    <script>
+        // Animación al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            // Activar animaciones cuando los elementos son visibles
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.animate__animated');
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    if (elementPosition < windowHeight - 100) {
+                        const animationClass = element.classList[1];
+                        element.classList.add(animationClass);
+                    }
+                });
+            };
+            animateOnScroll();
+            window.addEventListener('scroll', animateOnScroll);
+
+            // Cambiar clase activa en navbar
+            const navLinks = document.querySelectorAll('.nav-link');
+            window.addEventListener('scroll', function() {
+                let fromTop = window.scrollY + 100;
+                navLinks.forEach(link => {
+                    let section = document.querySelector(link.hash);
+                    if (section && section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Validación del formulario
+            const contactForm = document.querySelector('.contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const requiredFields = contactForm.querySelectorAll('[required]');
+                    let isValid = true;
+                    requiredFields.forEach(field => {
+                        if (!field.value.trim()) {
+                            field.classList.add('is-invalid');
+                            isValid = false;
+                        } else {
+                            field.classList.remove('is-invalid');
+                        }
+                    });
+                    if (isValid) {
+                        alert('Mensaje enviado con éxito. Nos pondremos en contacto pronto.');
+                        contactForm.reset();
+                    } else {
+                        alert('Por favor complete todos los campos requeridos.');
+                    }
+                });
+            }
+
+            // Crear partículas flotantes
+            function createParticles() {
+                const container = document.querySelector('body');
+                const particleCount = 30;
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    const posX = Math.random() * 100;
+                    const posY = Math.random() * 100;
+                    const size = Math.random() * 5 + 2;
+                    const opacity = Math.random() * 0.5 + 0.1;
+                    particle.style.left = `${posX}%`;
+                    particle.style.top = `${posY}%`;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.opacity = opacity;
+                    particle.style.animation = `floating ${Math.random() * 10 + 5}s ease-in-out infinite alternate`;
+                    particle.style.animationDelay = `${Math.random() * 5}s`;
+                    container.appendChild(particle);
+                }
+            }
+            createParticles();
+        });
+    </script>
+</body>
+</html>
